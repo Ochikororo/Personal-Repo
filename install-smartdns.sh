@@ -5,7 +5,7 @@ dl() {
   echo ">> 下载 $3 ..."
   curl -#fL -m 300 -o "$1" "$2"
   if [ $? -eq 0 ]; then
-    printf '\r\033[2A\033[J'        # 光标上移两行并清除 → "下载..."和进度条整行消失
+    printf '\r\033[2A\033[J'
     echo ">> $3 下载成功"
     return 0
   else
@@ -50,7 +50,18 @@ dl "$F2" "$U$C" "CORE" || exit 1
 if [ "$EXT" = "apk" ]; then
   apk add --allow-untrusted "./$F1" "./$F2" && R=OK || R=FAIL
 else
-  opkg install --force-downgrade --force-reinstall "./$F1" "./$F2" && R=OK || R=FAIL
+  OUT=$(opkg install --force-downgrade --force-reinstall "./$F1" "./$F2" 2>&1); RC=$?
+  echo "$OUT"
+  ERR=$(echo "$OUT" | grep '^ \* ' | grep -v 'resolve_conffiles:')
+  CNF=$(echo "$OUT" | grep -c 'resolve_conffiles:')
+  if [ "$RC" = 0 ]; then
+    R=OK
+  elif [ -z "$ERR" ] && [ "$CNF" -gt 0 ]; then
+    echo ">> 本地改过的配置已保留旧版，新版默认配置另存为 *-opkg 供参考"
+    R=OK
+  else
+    R=FAIL
+  fi
 fi
 if [ "$R" = OK ]; then
   rm -f "$F1" "$F2" && echo ">> 安装成功，已清理安装包"
