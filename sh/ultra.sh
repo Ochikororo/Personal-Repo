@@ -17,7 +17,7 @@ DROPBEAR_PASSWORD='admin' scp -o StrictHostKeyChecking=no 'root@192.168.50.5:/et
 echo '>> [4/4] 应用 uci 配置并重启服务'
 #uci set passwall.@global_app[0].gh_proxy_url='https://github.oneoro.de/'
 uci set smartdns.@smartdns[0].proxy_server='socks5://192.168.66.1:1070'
-uci set smartdns.@smartdns[0].enabled='0'
+#uci set smartdns.@smartdns[0].enabled='0'
 uci commit smartdns && /etc/init.d/smartdns restart
 uci set passwall.@global[0].enabled='0'
 uci set passwall.@global[0].direct_dns='192.168.66.1:5553'
