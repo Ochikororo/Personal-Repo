@@ -11,6 +11,7 @@ opkg install openssh-sftp-server iperf3
 echo '>> [3/4] 拉取 v2ray / passwall / smartdns 配置'
 DROPBEAR_PASSWORD='admin' scp -o StrictHostKeyChecking=no 'root@192.168.50.9:/usr/share/v2ray/*.dat' /usr/share/v2ray/
 DROPBEAR_PASSWORD='admin' scp -o StrictHostKeyChecking=no 'root@192.168.50.9:/etc/config/passwall' /etc/config/
+DROPBEAR_PASSWORD='admin' scp -o StrictHostKeyChecking=no 'root@192.168.50.9:/etc/passwall/rules/*' /etc/passwall/rules/
 DROPBEAR_PASSWORD='admin' scp -o StrictHostKeyChecking=no 'root@192.168.50.5:/etc/config/smartdns' /etc/config/
 DROPBEAR_PASSWORD='admin' scp -o StrictHostKeyChecking=no 'root@192.168.50.5:/etc/smartdns/custom.conf' /etc/smartdns/
 
