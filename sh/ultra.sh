@@ -11,15 +11,17 @@ opkg install openssh-sftp-server iperf3
 echo '>> [3/4] 拉取 v2ray / passwall / smartdns 配置'
 DROPBEAR_PASSWORD='admin' scp -o StrictHostKeyChecking=no 'root@192.168.50.9:/usr/share/v2ray/*.dat' /usr/share/v2ray/
 DROPBEAR_PASSWORD='admin' scp -o StrictHostKeyChecking=no 'root@192.168.50.9:/etc/config/passwall' /etc/config/
+DROPBEAR_PASSWORD='admin' scp -o StrictHostKeyChecking=no 'root@192.168.50.9:/etc/passwall/rules/*' /etc/passwall/rules/
+
 DROPBEAR_PASSWORD='admin' scp -o StrictHostKeyChecking=no 'root@192.168.50.5:/etc/config/smartdns' /etc/config/
 DROPBEAR_PASSWORD='admin' scp -o StrictHostKeyChecking=no 'root@192.168.50.5:/etc/smartdns/custom.conf' /etc/smartdns/
 
 echo '>> [4/4] 应用 uci 配置并重启服务'
 #uci set passwall.@global_app[0].gh_proxy_url='https://github.oneoro.de/'
-uci set smartdns.@smartdns[0].proxy_server='socks5://192.168.66.1:1070'
+uci set smartdns.@smartdns[0].proxy_server='socks5://127.0.0.1:1070'
 #uci set smartdns.@smartdns[0].enabled='0'
 uci commit smartdns && /etc/init.d/smartdns restart
 uci set passwall.@global[0].enabled='0'
-uci set passwall.@global[0].direct_dns='192.168.66.1:5553'
-uci set passwall.@global[0].remote_dns='192.168.66.1:6553'
+uci set passwall.@global[0].direct_dns='127.0.0.1:5553'
+#uci set passwall.@global[0].remote_dns='192.168.66.1:6553'
 uci commit passwall && /etc/init.d/passwall restart
