@@ -24,9 +24,25 @@ uci commit smartdns && /etc/init.d/smartdns restart
 uci set passwall.@global[0].direct_dns='127.0.0.1:5553'
 #uci set passwall.@global[0].remote_dns='192.168.88.1:6553'
 
-node='Home🌏ct'
-home=$(uci -q show passwall | sed -n "s/^passwall\.\([^.]*\)\.remarks='$node'$/\1/p")
-uci set passwall.myshunt.Direct="$home"
+nid() { uci -q show passwall | sed -n "s/^passwall\.\([^.]*\)\.remarks='$1'$/\1/p"; }
+uci set passwall.socks_home=socks
+uci set passwall.socks_home.enabled='1'
+uci set passwall.socks_home.port='1888'
+uci set passwall.socks_home.http_port='0'
+uci set passwall.socks_home.node="$(nid 'Home🌏ct')"
+uci set passwall.socks_home.log='0'
+uci set passwall.socks_home.enable_autoswitch='1'
+uci set passwall.socks_home.backup_node_add_mode='manual'
+uci -q delete passwall.socks_home.autoswitch_backup_node
+uci add_list passwall.socks_home.autoswitch_backup_node="$(nid 'Home🌏ct2')"
+uci add_list passwall.socks_home.autoswitch_backup_node="$(nid 'Home🌏cu')"
+uci set passwall.socks_home.autoswitch_testing_time='30'
+uci set passwall.socks_home.autoswitch_connect_timeout='3'
+uci set passwall.socks_home.autoswitch_retry_num='1'
+uci set passwall.socks_home.autoswitch_restore_switch='1'
+uci set passwall.socks_home.autoswitch_probe_url='http://192.168.50.199/generate_204'
+
+uci set passwall.myshunt.Direct='socks_home'
 uci set passwall.myshunt.Direct_fakedns='1'
 
 uci commit passwall && /etc/init.d/passwall restart
