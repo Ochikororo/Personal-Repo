@@ -5,6 +5,7 @@ curl -fsSL -m 30 https://cdn.jsdelivr.net/gh/Ochikororo/Personal-Repo@main/sh/in
 #curl -fsSL -m 30 https://raw.githubusercontent.com/Ochikororo/Personal-Repo/main/sh/install-smartdns.sh | sh
 
 echo '>> [2/4] 安装 openssh-sftp-server iperf3'
+opkg update
 opkg install openssh-sftp-server iperf3
 #dnsmasq-full luci-proto-wireguard
 
