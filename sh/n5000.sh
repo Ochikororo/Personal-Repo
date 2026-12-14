@@ -20,6 +20,13 @@ echo '>> [4/4] 应用 uci 配置并重启服务'
 #uci set passwall.@global_app[0].gh_proxy_url='https://github.oneoro.de/'
 uci set smartdns.@smartdns[0].proxy_server='socks5://127.0.0.1:1070'
 uci commit smartdns && /etc/init.d/smartdns restart
+
 uci set passwall.@global[0].direct_dns='127.0.0.1:5553'
 #uci set passwall.@global[0].remote_dns='192.168.88.1:6553'
+
+node='Home🌏ct'
+home=$(uci -q show passwall | sed -n "s/^passwall\.\([^.]*\)\.remarks='$node'$/\1/p")
+uci set passwall.myshunt.Direct="$home"
+uci set passwall.myshunt.Direct_fakedns='1'
+
 uci commit passwall && /etc/init.d/passwall restart
